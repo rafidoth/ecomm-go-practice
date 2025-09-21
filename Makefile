@@ -1,6 +1,8 @@
 
 DB_NAME=pg_ecomm
 
+server: 
+	go run cmd/api/main.go
 
 postgres:
 	 docker run --name $(DB_NAME) -p 5432:5432 -e POSTGRES_USER=root -e POSTGRES_PASSWORD=passwd -d postgres:12-alpine

@@ -1,0 +1,24 @@
+curl -X POST \
+-H "Content-Type: application/json" \ 
+-d '{"key": "value"}' \
+https://api.example.com/endpoint
+
+
+
+curl -X POST \
+-H "Content-Type: application/json" \ 
+-d '{
+	"Name": "MSI A5m",
+	"Image" : "image1",
+	"Category" : "Laptop",
+	"Description" : "Fresh condition",
+	"Rating" : 4,
+	"NumReviews" : 3,
+	"Price" : 1999,
+
+}' \
+http://localhost:9999/products/
+
+
+curl -X GET -H "Content-Type: application/json" http://localhost:9999/products?limit=1
+

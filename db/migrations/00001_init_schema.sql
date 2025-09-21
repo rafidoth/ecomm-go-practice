@@ -10,8 +10,8 @@ CREATE TABLE products (
   num_reviews INTEGER NOT NULL DEFAULT 0,
   price DECIMAL(10,2) NOT NULL,
   count_in_stock INTEGER NOT NULL,
-  created_at TIMESTAMP DEFAULT NOW(),
-  updated_at TIMESTAMP
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ
 );
 
 CREATE TABLE orders (
@@ -20,8 +20,8 @@ CREATE TABLE orders (
   tax_price DECIMAL(10,2) NOT NULL,
   shipping_price DECIMAL(10,2) NOT NULL,
   total_price DECIMAL(10,2) NOT NULL,
-  created_at TIMESTAMP DEFAULT NOW(),
-  updated_at TIMESTAMP
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ
 );
 
 CREATE TABLE order_items (

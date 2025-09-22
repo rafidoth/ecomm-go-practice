@@ -3,12 +3,8 @@ package handlers
 import (
 	"context"
 	"encoding/json"
-	"fmt"
-	"log"
 	"net/http"
-	"strconv"
 
-	"github.com/rafidoth/ecomm/ecomm-api/models"
 	"github.com/rafidoth/ecomm/ecomm-api/store"
 )
 
@@ -24,42 +20,21 @@ func NewHandler(store *store.Store) *Handler {
 	}
 }
 
-func (h *Handler) CreateProduct(w http.ResponseWriter, r *http.Request) {
-	var p models.Product
-	if err := json.NewDecoder(r.Body).Decode(&p); err != nil {
-		log.Fatalf("Unable to extract JSON from the request.")
-	}
-
-	p.Print()
-
-	product, err := h.ecomm_store.CreateProduct(&h.ctx, &p)
-	product.Print()
-
-	if err != nil {
-		http.Error(w, "error creating product", http.StatusInternalServerError)
-	}
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusCreated)
-	json.NewEncoder(w).Encode(product)
+func (h *Handler) getQueryParam(r *http.Request, want string) string {
+	qP := r.URL.Query()
+	p := qP.Get(want)
+	return p
 }
 
-func (h *Handler) ListProducts(w http.ResponseWriter, r *http.Request) {
-	qParams := r.URL.Query()
-	limit_param := qParams.Get("limit")
-	limit, err := strconv.Atoi(limit_param)
-	l := int16(limit)
-	if err != nil {
-		http.Error(w, "Limit should be a valid number", http.StatusBadRequest)
+func (h *Handler) rcvJson(r *http.Request, container interface{}) error {
+	if err := json.NewDecoder(r.Body).Decode(container); err != nil {
+		return err
 	}
+	defer r.Body.Close()
+	return nil
+}
 
-	products, err := h.ecomm_store.ListProducts(&h.ctx, l)
-	fmt.Println(products)
-
-	if err != nil {
-		http.Error(w, "error fetching product list", http.StatusInternalServerError)
-	}
-
-	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusCreated)
-	json.NewEncoder(w).Encode(products)
+func (h *Handler) sendJson(rs http.ResponseWriter, obj interface{}) {
+	rs.Header().Set("Content-Type", "application/json")
+	json.NewEncoder(rs).Encode(obj)
 }

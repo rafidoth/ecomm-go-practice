@@ -20,5 +20,19 @@ curl -X POST \
 http://localhost:9999/products/
 
 
+
+
+curl -X POST -H "Content-Type: application/json" -d '{\
+	"Name": "Iphone 11",\
+	"Image" : "image2",\
+	"Category" : "Mobile",\
+	"Description" : "Nice condition",\
+	"Rating" : 3,\
+	"NumReviews" : 10,\
+	"Price" : 3203,\
+	}' http://localhost:9999/products/
+
+
+
 curl -X GET -H "Content-Type: application/json" http://localhost:9999/products?limit=1
 
